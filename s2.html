@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Details</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input { margin-top: 4px; padding: 6px; width: 250px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+<header>
+<h2>Submissions</h2>
+</header>
+<section>
+<form id="form">
+  <label>Student Name:
+    <input id="name" required />
+  </label>
+
+  <label>College:
+    <input id="college" required />
+  </label>
+
+  <label>Topic:
+    <input id="topic" required />
+  </label>
+
+  <label>Upload Files:
+    <input type="file" id="file" multiple />
+  </label>
+
+  <br><br>
+  <button type="submit">Add Student</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>College</th>
+      <th>Topic</th>
+      <th>Files</th>
+    </tr>
+  </thead>
+  <tbody id="list"></tbody>
+</table>
+</section>
+
+<script>
+  const form = document.getElementById("form");
+  const list = document.getElementById("list");
+  const students = [];
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const college = document.getElementById("college").value;
+    const topic = document.getElementById("topic").value;
+
+    const fileInput = document.getElementById("file");
+    const files = Array.from(fileInput.files).map(f => f.name);
+
+    students.push({ name, college, topic, files });
+    render();
+    form.reset();
+  });
+
+  function render() {
+    list.innerHTML = "";
+
+    students.forEach((s, i) => {
+      const fileList = s.files.length > 0 ? s.files.join("<br>") : "No files";
+
+      const row = `<tr>
+        <td>${i + 1}</td>
+        <td>${s.name}</td>
+        <td>${s.college}</td>
+        <td>${s.topic}</td>
+        <td>${fileList}</td>
+      </tr>`;
+      list.innerHTML += row;
+    });
+  }
+</script>
+
+</body>
+</html>

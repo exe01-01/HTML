@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Guides - Records</title>
+  <style>
+     body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3ff;
+    }
+     header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background:#004080;
+      color:white;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 5px;
+      border: 1px solid #999;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background:#004080;
+      color:white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Faculty Guides</h2>
+  <p>Below is the list of faculty members guiding student projects.</p>
+</header>
+
+<section>
+
+  <table>
+    <tr>
+      <th>Faculty Name</th>
+      <th>Department</th>
+      <th>Area of Expertise</th>
+      <th>Email</th>
+    </tr>
+    <tr>
+      <td>Dr. Ramesh Kumar</td>
+      <td>Computer Science</td>
+      <td>Artificial Intelligence</td>
+      <td>ramesh@college.edu</td>
+    </tr>
+    <tr>
+      <td>Dr. Priya Sharma</td>
+      <td>Electronics</td>
+      <td>Embedded Systems</td>
+      <td>priya@college.edu</td>
+    </tr>
+    <tr>
+      <td>Prof. Arjun Patel</td>
+      <td>Mechanical</td>
+      <td>Robotics</td>
+      <td>arjun@college.edu</td>
+    </tr>
+  </table>
+
+  <h3>Add Student Record for Guide Request</h3>
+
+  <form id="recordForm">
+
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" required>
+
+    <label for="roll">Roll No:</label>
+    <input type="text" id="roll" required>
+
+    <label for="department">Department:</label>
+    <input type="text" id="department" required>
+
+    <label for="area">Area of Interest:</label>
+    <input type="text" id="area" required>
+
+    <label for="faculty">Preferred Faculty:</label>
+    <input type="text" id="faculty" required>
+
+    <button type="submit">Submit</button>
+
+  </form>
+
+  <h3>Recorded Requests</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Student Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>Area of Interest</th>
+        <th>Preferred Faculty</th>
+      </tr>
+    </thead>
+    <tbody id="recordList"></tbody>
+  </table>
+
+</section>
+
+<script>
+  const form = document.getElementById("recordForm");
+  const list = document.getElementById("recordList");
+  const records = [];
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const studentName = document.getElementById("studentName").value;
+    const roll = document.getElementById("roll").value;
+    const department = document.getElementById("department").value;
+    const area = document.getElementById("area").value;
+    const faculty = document.getElementById("faculty").value;
+
+    records.push({ studentName, roll, department, area, faculty });
+    renderRecords();
+    form.reset();
+  });
+
+  function renderRecords() {
+    list.innerHTML = "";
+    records.forEach((r, i) => {
+      const row = `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${r.studentName}</td>
+          <td>${r.roll}</td>
+          <td>${r.department}</td>
+          <td>${r.area}</td>
+          <td>${r.faculty}</td>
+        </tr>
+      `;
+      list.innerHTML += row;
+    });
+  }
+</script>
+
+</body>
+</html>

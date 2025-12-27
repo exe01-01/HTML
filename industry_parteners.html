@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Industry Partners - Records</title>
+  <style>
+     body {
+      font-family: Arial, sans-serif;
+      background-color: #e7f0ff;
+    }
+
+     header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #004080;
+      color: white;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #888;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 10px 20px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003060;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Our Industry Partners</h2>
+  <p>We collaborate with leading industries to provide students with real-world experience and internship opportunities.</p>
+</header>
+
+<section>
+
+  <table>
+    <tr>
+      <th>Company Name</th>
+      <th>Field</th>
+      <th>Collaboration Type</th>
+      <th>Contact Email</th>
+    </tr>
+    <tr>
+      <td>TechNova Pvt. Ltd.</td>
+      <td>Software Development</td>
+      <td>Internships, Research Projects</td>
+      <td>contact@technova.com</td>
+    </tr>
+    <tr>
+      <td>Green Energy Solutions</td>
+      <td>Renewable Energy</td>
+      <td>Workshops, Joint Research</td>
+      <td>info@greenenergy.com</td>
+    </tr>
+    <tr>
+      <td>RoboTech Industries</td>
+      <td>Automation & Robotics</td>
+      <td>Training, Product Design</td>
+      <td>hr@robotech.com</td>
+    </tr>
+  </table>
+
+  <h3>Add Industry Partner Record</h3>
+
+  <form id="partnerForm">
+
+    <label for="companyName">Company Name:</label>
+    <input type="text" id="companyName" required>
+
+    <label for="filed name"> Filed Name :</label>
+    <input type="text" id="filed name" required>
+
+    <label for="collabration type">Collabration Type :</label>
+    <input type="text" id="collobration type" required>
+
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required>
+
+    
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3>Recorded Partner Requests</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Company Name</th>
+        <th> Field Name</th>
+        <th> Collabration Type</th>
+        <th>Email</th>
+        
+      </tr>
+     </thead>
+     </table>

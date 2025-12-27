@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Research Areas</title>
+  <style>
+    header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 10px;
+    }
+    th {
+      background-color: #004080;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Research Areas </h2>
+    <h3>Main Research Domains</h3>
+  </header>
+
+  <ul>
+    <section>
+      <li><b>Artificial Intelligence (AI).</b></li>
+      <li><b>Data Science.</b></li>
+      <li><b>Cyber Security.</b></li>
+      <li><b>Cloud Computing.</b></li>
+      <li><b>Internet of Things (IoT).</b></li>
+      <li><b>Blockchain Technology.</b></li>
+      <li><b>Software Engineering.</b></li>
+    </section>
+  </ul>
+
+  <ul>
+    <section>
+      <li><b>Mechanical Engineering.</b></li>
+      <li><b>Electrical Engineering.</b></li>
+      <li><b>Civil Engineering.</b> </li>
+      <li><b>Computer Science Engineering.</b></li>
+      <li><b>Electronics & Communication.</b> </li>
+      <li><b>Chemical Engineering.</b> </li>
+      <li><b>Biomedical Engineering.</b></li>
+    </section>
+  </ul>
+
+  <ul>
+    <section>
+      <li><b>Genetics & Molecular Biology.</b></li>
+      <li><b>Microbiology.</b> </li>
+      <li><b>Biotechnology.</b> </li>
+      <li><b>Environmental Biology.</b></li>
+      <li><b>Botany.</b> </li>
+      <li><b>Zoology.</b> </li>
+      <li><b>Biochemistry.</b> </li>
+    </section>
+  </ul>
+
+  <ul>
+    <section>
+      <li><b>Sociology.</b></li>
+      <li><b>Political Science.</b> </li>
+      <li><b>Economics.</b></li>
+      <li><b>History.</b> </li>
+      <li><b>Geography.</b> </li>
+      <li><b>Psychology.</b></li>
+      <li><b>Education.</b> </li>
+    </section>
+  </ul>
+
+  <ul>
+    <section>
+      <li><b>Algebra.</b> </li>
+      <li><b>Analysis.</b> </li>
+      <li><b>Geometry.</b></li>
+      <li><b>Applied Mathematics.</b></li>
+      <li><b>Statistics & Probability.</b></li>
+      <li><b>Discrete Mathematics.</b></li>
+      <li><b>Mathematical Physics.</b> </li>
+    </section>
+  </ul>
+
+  <section>
+    <h3>Join Research</h3>
+    <form id="researchForm">
+      Name: <input type="text" name="name" id="name" placeholder="Enter your name"><br><br>
+      Roll No: <input type="text" name="roll" id="roll" placeholder="Enter id number"><br><br>
+      Interested Area: <input type="text" name="area" id="area"><br><br>
+      Message:<br>
+      <textarea name="message" id="message" rows="4" cols="30"></textarea><br><br>
+      <button type="submit">Submit</button> 
+    </form>
+  </section>
+
+  <!-- Recording Table Section -->
+  <section>
+    <h3>Recorded Details</h3>
+    <table id="recordTable" style="width:100%;">
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Interested Area</th>
+        <th>Message</th>
+      </tr>
+    </table>
+  </section>
+
+  <script>
+    document.getElementById("researchForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Stop page reload
+
+      let name = document.getElementById("name").value;
+      let roll = document.getElementById("roll").value;
+      let area = document.getElementById("area").value;
+      let message = document.getElementById("message").value;
+
+      if(name === "" || roll === "" || area === "") {
+        alert("Please fill all required fields");
+        return;
+      }
+
+      let table = document.getElementById("recordTable");
+      let newRow = table.insertRow();
+
+      newRow.insertCell(0).innerText = name;
+      newRow.insertCell(1).innerText = roll;
+      newRow.insertCell(2).innerText = area;
+      newRow.insertCell(3).innerText = message;
+
+      document.getElementById("researchForm").reset();
+    });
+  </script>
+
+</body>
+</html>

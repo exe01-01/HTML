@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4ff;
+    }
+
+    header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #004080;
+      color: white;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003060;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Student Project Portal</h2>
+  <p>Welcome to the student project page. Here you can view and submit academic projects.</p>
+  <h3>Project List</h3>
+</header>
+
+<section>
+
+  <ul>
+    <li>Web Development – Online Library System</li>
+    <li>Data Science – Student Performance Analysis</li>
+    <li>IoT – Smart Agriculture Monitoring</li>
+  </ul>
+
+  <h3>Submit Your Project</h3>
+
+  <form id="form">
+
+    <label for="Name">Name:</label>
+    <input id="Name" required />
+
+    <label for="Rollno">Roll No:</label>
+    <input id="Rollno" type="number" required />
+
+    <label for="ProjectTittle">Project Title:</label>
+    <input id="ProjectTittle" required />
+
+    <!-- NEW FILE UPLOAD -->
+    <label for="FileUpload">Upload File:</label>
+    <input id="FileUpload" type="file" required />
+
+    <button type="submit">Add Student</button>
+
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Project Title</th>
+        <th>File Name</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+</section>
+
+<script>
+  const form = document.getElementById("form");
+  const list = document.getElementById("list");
+  const students = [];
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const Name = document.getElementById("Name").value;
+    const Rollno = document.getElementById("Rollno").value;
+    const ProjectTittle = document.getElementById("ProjectTittle").value;
+
+    const fileInput = document.getElementById("FileUpload");
+    const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : "No File";
+
+    students.push({ Name, Rollno, ProjectTittle, fileName });
+    render();
+    form.reset();
+  });
+
+  function render() {
+    list.innerHTML = "";
+
+    students.forEach((s, i) => {
+      const row = `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${s.Name}</td>
+          <td>${s.Rollno}</td>
+          <td>${s.ProjectTittle}</td>
+          <td>${s.fileName}</td>
+        </tr>
+      `;
+      list.innerHTML += row;
+    });
+  }
+</script>
+
+</body>
+</html>
